@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Scott LaPaglia</title>
+  <meta name="description" content="What scottlapaglia.com and Meal Prepper collect, store, and never do with your data.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="/">Scott LaPaglia</a>
+    <nav>
+      <a href="/">Projects</a>
+      <a href="/privacy.html" aria-current="page">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Privacy Policy</h1>
+  <p class="meta">Last updated 9 October 2026</p>
+
+  <div class="prose">
+    <p>
+      This policy covers <code>scottlapaglia.com</code> and the services run on
+      its subdomains — currently Meal Prepper, at
+      <code>meals.scottlapaglia.com</code> and
+      <code>recipe.scottlapaglia.com</code>. I run these myself as personal
+      projects. There is no company behind them, no advertising, and nothing
+      here is sold or shared with data brokers.
+    </p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#site">This website</a></li>
+      <li><a href="#meal-prepper">Meal Prepper</a></li>
+      <li><a href="#third-parties">Who else sees it</a></li>
+      <li><a href="#cookies">Cookies and local storage</a></li>
+      <li><a href="#retention">How long it's kept</a></li>
+      <li><a href="#rights">Your choices</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <div class="prose">
+
+    <h2 id="site">1. This website</h2>
+    <p>
+      The pages you're reading now are static files. They set no cookies, run no
+      analytics, embed no tracking pixels, and load no third-party scripts or
+      fonts. Nothing about your visit is collected by me.
+    </p>
+    <p>
+      The site is hosted on GitHub Pages, so GitHub's servers handle the request
+      and keep their own access logs (including your IP address) under
+      <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's
+      privacy statement</a>. I have no access to those logs.
+    </p>
+
+    <h2 id="meal-prepper">2. Meal Prepper</h2>
+    <p>
+      Meal Prepper is private: it requires Google sign-in and your email address
+      has to be on an allowlist I maintain by hand. There is no public sign-up.
+    </p>
+
+    <h3>What sign-in gives me</h3>
+    <p>
+      Signing in uses Google Identity Services. Google verifies who you are and
+      returns a signed token; from that token the service stores
+      <strong>your email address and the date your account was created, and
+      nothing else</strong>. It never sees your Google password, and it does not
+      request access to your contacts, Drive, calendar, or any other Google data.
+    </p>
+    <p>
+      Each sign-in creates a session record holding a <em>hash</em> of your
+      session token — never the token itself — plus when it was issued, when it
+      expires, and when it was revoked, if it was.
+    </p>
+
+    <h3>What you put into it</h3>
+    <p>
+      The content side is simply what you choose to save:
+    </p>
+    <ul>
+      <li>
+        <strong>Recipes you import.</strong> The source URL, and what the service
+        extracted from that page: title, description, listed author, image URL,
+        yield, prep and cook times, ingredient lines, and instruction steps. It
+        also keeps the raw structured-data block it read off the page, so a bad
+        import can be diagnosed without re-fetching the site. These are stored on
+        my server, in a PostgreSQL database, scoped to your account.
+      </li>
+      <li>
+        <strong>Everything the planner records.</strong> Your week's plan, grocery
+        lists, shopping trips, purchases, cook logs, pantry contents, and any
+        receipt photos you add. <strong>Today this data lives in your browser's own
+        storage, not on my server</strong> — which means a different device, a
+        different browser, or cleared site data starts over from empty. As these
+        features move server-side, this policy will be updated and re-dated
+        before that happens.
+      </li>
+    </ul>
+    <p>
+      Importing a recipe makes my server fetch the URL you gave it. That request
+      reaches the recipe site from my server, not from your browser, so the site
+      sees my server's address rather than yours.
+    </p>
+
+    <h3>Logs</h3>
+    <p>
+      The server writes ordinary operational logs — request paths, status codes,
+      timings, errors — which include the IP address the request came from. The
+      logging is written to redact credentials, so session tokens and keys are not
+      recorded. Logs exist to keep the thing running and debug it, nothing else.
+    </p>
+
+    <h2 id="third-parties">3. Who else sees it</h2>
+    <ul>
+      <li>
+        <strong>Google</strong> — only for the sign-in step, and Google's own
+        privacy policy governs what Google does with it. Nothing you store in
+        Meal Prepper is sent to Google.
+      </li>
+      <li>
+        <strong>DigitalOcean</strong> — the server runs on a droplet I
+        administer, so they are the infrastructure provider holding the disk.
+      </li>
+      <li>
+        <strong>Let's Encrypt</strong> — issues the TLS certificates that encrypt
+        the connection.
+      </li>
+    </ul>
+    <p>
+      That's the whole list. No analytics provider, no advertising network, no
+      CRM, no error-reporting service. I will not sell your data, and I will not
+      hand it to anyone else except where the law actually compels me to.
+    </p>
+
+    <h2 id="cookies">4. Cookies and local storage</h2>
+    <p>
+      This website sets no cookies. Meal Prepper sets no tracking cookies either:
+      your session token is held in your browser's <code>sessionStorage</code>,
+      and the planner's data in browser storage, both of which stay on your
+      device. Google's sign-in flow may set its own cookies on Google's domains
+      during the handshake.
+    </p>
+
+    <h2 id="retention">5. How long it's kept</h2>
+    <ul>
+      <li>Sessions expire 30 days after they're issued. Signing out revokes yours immediately, as does removing your email from the allowlist.</li>
+      <li>Your account and your recipes are kept until you ask me to delete them.</li>
+      <li>Database backups run nightly, are kept for 30 days, and are stored off the server. A deletion propagates out of backups within that window.</li>
+      <li>Anything held in your browser is gone the moment you clear the site's data.</li>
+    </ul>
+
+    <h2 id="rights">6. Your choices</h2>
+    <p>
+      Email me and I'll do it by hand — there's no self-service screen for this
+      yet:
+    </p>
+    <ul>
+      <li>a copy of everything stored for your account,</li>
+      <li>a correction to anything that's wrong,</li>
+      <li>deletion of your account and its data, or</li>
+      <li>removal from the allowlist, ending your access entirely.</li>
+    </ul>
+    <p>
+      I'll confirm when it's done. If you're in a jurisdiction with statutory
+      data rights — the UK or EU under the GDPR, California under the CCPA, or
+      similar — treat the address below as the way to exercise them.
+    </p>
+
+    <h2 id="security">7. Security</h2>
+    <p>
+      Connections are HTTPS-only with HSTS. Session tokens are stored hashed,
+      never in plain text. The service refuses to start without its
+      authentication configuration rather than quietly falling back to being
+      open, access is allowlisted, and credentials are redacted from logs.
+    </p>
+    <p>
+      That said, this is a personal project run by one person. I'm not going to
+      claim it's unbreakable, and you shouldn't store anything in it that would
+      hurt you to lose or to have exposed. If you find a security problem, please
+      email me — I'd much rather hear it from you.
+    </p>
+
+    <h2 id="children">8. Children</h2>
+    <p>
+      These services aren't directed at children under 13, and because access is
+      invitation-only I don't knowingly create accounts for them. If one exists,
+      tell me and I'll delete it.
+    </p>
+
+    <h2 id="changes">9. Changes to this policy</h2>
+    <p>
+      If what the services collect changes, this page changes with it and the
+      date at the top moves. For anything materially different — particularly the
+      planner's data moving from your browser onto my server — I'll say so here
+      rather than let the change happen silently.
+    </p>
+
+    <h2 id="contact">10. Contact</h2>
+    <p>
+      Scott LaPaglia &mdash;
+      <a href="mailto:salapag89@gmail.com">salapag89@gmail.com</a>
+    </p>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Scott LaPaglia</span>
+    <nav>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
