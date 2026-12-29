@@ -36,6 +36,49 @@
   <ul class="projects">
     <li class="project">
       <div class="project-head">
+        <h2>Itinerary</h2>
+        <span class="badge">Live</span>
+      </div>
+
+      <p>
+        A trip planner for family and friends: one shared schedule that everyone
+        on the trip can edit. Send a single invite link and people sign in, pick
+        their name from the group, and start adding stops. Each stop can be for
+        everyone or just some of the group, and edits carry a version number, so
+        two people changing the same stop can't silently overwrite each other.
+        When someone moves a stop you're going to, you hear about it.
+      </p>
+      <p>
+        Paste a Google Maps link and it becomes a stop. Between stops it shows
+        the walk, the drive, or public transport. The map service sits behind
+        one interface, so Google can be swapped out. Lookups go through a
+        queue with a daily cap, and nothing Google's terms forbid storing is
+        kept. Trips abroad can show an exchange rate in each person's home
+        currency. It runs with Prometheus metrics, a Grafana dashboard and
+        nightly database backups.
+      </p>
+
+      <ul class="stack">
+        <li>Rust</li>
+        <li>axum</li>
+        <li>PostgreSQL</li>
+        <li>React</li>
+        <li>TypeScript</li>
+        <li>Docker</li>
+        <li>Caddy</li>
+        <li>GitHub Actions</li>
+        <li>Prometheus</li>
+        <li>Grafana</li>
+      </ul>
+
+      <div class="links">
+        <a href="https://itinerary.scottlapaglia.com">Plan a trip&nbsp;&rarr;</a>
+        <a href="https://github.com/lil-scrub/itinerary">Source</a>
+      </div>
+    </li>
+
+    <li class="project">
+      <div class="project-head">
         <h2>Meal Prepper</h2>
         <span class="badge">In development</span>
       </div>
